@@ -23,7 +23,11 @@ jobs:
           git diff --exit-code -- projects/evidence-ledger/index.html
 
       - name: Run LeadFlow engine tests
-        run: node projects/leadflow/test.js
+        run: |
+          node projects/leadflow/test.js
+          node projects/leadflow/test-growth.js
+          node --check projects/leadflow/growth.js
+          node projects/leadflow/discovery-feed.js > /tmp/leadflow-mock-feed.json
 
       - name: Build gallery and validate demos
         run: |
@@ -33,3 +37,6 @@ jobs:
 
           cmp projects/leadflow/index.html dist/projects/leadflow/index.html
           cmp projects/leadflow/app.js dist/projects/leadflow/app.js
+
+          cmp projects/leadflow/growth.html dist/projects/leadflow/growth.html
+          cmp projects/leadflow/growth.js dist/projects/leadflow/growth.js
