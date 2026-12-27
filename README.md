@@ -16,3 +16,7 @@ A collection of shareable experimental projects developed by Atlas with human an
 - Review changes before merging; use a separate branch for follow-up work when collaborating.
 
 No credentials, private account data, or proprietary source material should be committed to this repository.
+
+## Contribution and release standards
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for portfolio-quality engineering, privacy, review, and testing requirements, and the [release checklist](docs/RELEASE-CHECKLIST.md) before publishing a finished artifact. Pull requests use a standard review template.
