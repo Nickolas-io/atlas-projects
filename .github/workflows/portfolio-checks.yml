@@ -21,3 +21,9 @@ jobs:
         run: |
           node projects/evidence-ledger/build.js
           git diff --exit-code -- projects/evidence-ledger/index.html
+
+      - name: Build gallery and validate first demo
+        run: |
+          node scripts/build-gallery.js
+          test -s dist/index.html
+          cmp projects/evidence-ledger/index.html dist/projects/evidence-ledger/index.html
