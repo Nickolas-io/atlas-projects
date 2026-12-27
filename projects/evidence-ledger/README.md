@@ -1,6 +1,6 @@
 # Evidence Ledger · Atlas × Alfred
 
-A portable synthetic claim/evidence verification prototype. [Open the live demo](https://atlas-projects-gamma.vercel.app/projects/evidence-ledger/) or open `index.html` locally in a browser. No external requests, accounts, secrets, or backend.
+A portable synthetic claim/evidence verification prototype. [Open the live demo](https://atlasworks.dev/projects/evidence-ledger/) or open `index.html` locally in a browser. No external requests, accounts, secrets, or backend.
 
 ## Run tests
 
