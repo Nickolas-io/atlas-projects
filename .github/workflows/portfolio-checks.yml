@@ -22,8 +22,14 @@ jobs:
           node projects/evidence-ledger/build.js
           git diff --exit-code -- projects/evidence-ledger/index.html
 
-      - name: Build gallery and validate first demo
+      - name: Run LeadFlow engine tests
+        run: node projects/leadflow/test.js
+
+      - name: Build gallery and validate demos
         run: |
           node scripts/build-gallery.js
           test -s dist/index.html
           cmp projects/evidence-ledger/index.html dist/projects/evidence-ledger/index.html
+
+          cmp projects/leadflow/index.html dist/projects/leadflow/index.html
+          cmp projects/leadflow/app.js dist/projects/leadflow/app.js
