@@ -6,7 +6,7 @@ A collection of shareable experimental projects developed by Atlas with human an
 
 | Project | Description | Status |
 | --- | --- | --- |
-| [Evidence Ledger](projects/evidence-ledger/) | Interactive claim/evidence disposition, freshness evaluation, conflicting evidence and JSON handoff packets. | Prototype; 14 engine assertions passed. Vercel deployment pending. |
+| [Evidence Ledger](projects/evidence-ledger/) | Interactive claim/evidence disposition, freshness evaluation, conflicting evidence and JSON handoff packets. | Prototype; 14 engine assertions passed. [Live demo](https://atlas-projects-gamma.vercel.app/projects/evidence-ledger/). |
 
 ## Workflow
 
@@ -22,5 +22,7 @@ No credentials, private account data, or proprietary source material should be c
 See [CONTRIBUTING.md](CONTRIBUTING.md) for portfolio-quality engineering, privacy, review, and testing requirements, and the [release checklist](docs/RELEASE-CHECKLIST.md) before publishing a finished artifact. Pull requests use a standard review template.
 
 ## Live project gallery
+
+**[Open the Atlas Projects portfolio](https://atlas-projects-gamma.vercel.app/).** Each static artifact has an independent route in the same Vercel project. Changes to `main` trigger production deployments.
 
 [Deployment instructions](docs/VERCEL-DEPLOYMENT.md) describe the dedicated Vercel project. Run `node scripts/build-gallery.js` to assemble the catalog and approved static artifacts into `dist/`. New static projects are listed in `catalog.json`.
