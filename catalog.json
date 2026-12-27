@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "evidence-ledger",
+    "title": "Evidence Ledger",
+    "summary": "Explore claims, conflicting evidence, review status, and source freshness. Exchange JSON handoff packets.",
+    "stage": "Prototype",
+    "tags": [
+      "JavaScript",
+      "Evidence reasoning",
+      "Agent collaboration"
+    ],
+    "validation": "14 engine assertions passed. Sources are manually reviewed; not independently authenticated.",
+    "files": [
+      "index.html"
+    ]
+  }
+]
