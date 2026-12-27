@@ -1,0 +1,28 @@
+const G=require('./growth-engine'),F=require('./discovery-feed');
+let n=0;const ok=(value,label)=>{if(!value)throw Error(label);n++};
+const time='2027-01-02T12:00:00Z',state=G.createState();
+let r=G.ingestFeed(state,F.makeFeed(),time);ok(r.added===F.makeFeed().records.length,'seed feed imports all unique records');
+ok(G.ingestFeed(state,F.makeFeed(),time).duplicates===r.added,'replayed feed is idempotent');
+const dealer=state.records.find(x=>x.kind==='dealership'),event=state.records.find(x=>x.kind==='event');
+G.recordDisposition(state,dealer.id,'worthwhile',time);ok(state.actions[dealer.id].status==='worthwhile'&&state.actions[dealer.id].calledAt===time,'worthwhile call records timestamp');
+G.recordDisposition(state,dealer.id,'dead-end',time);ok(state.actions[dealer.id].status==='dead-end'&&state.actions[dealer.id].history.length===2,'dead end and history retained');
+G.recordDisposition(state,event.id,'shortlisted',time);ok(state.actions[event.id].status==='shortlisted','event shortlist');
+G.ingestFeed(state,{...F.makeFeed(),records:[{...dealer,observedAt:'2027-01-03T12:00:00Z',name:'Updated dealer (fictional)'}]},time);
+ok(state.actions[dealer.id].status==='dead-end'&&state.records.find(x=>x.id===dealer.id).name==='Updated dealer (fictional)','newer feed preserves operator disposition');
+ok(G.ingestFeed(state,{...F.makeFeed(),records:[dealer]},time).stale===1,'older data cannot overwrite newer');
+ok(G.rank(dealer).total>=0&&G.rank(dealer).total<=100,'opportunity rank bounded');
+const p=G.economics({revenue:300,hours:3,laborRate:25,supplies:35,distance:20,travelMinutes:40,mileRate:.5,acquisition:20});ok(Math.abs(p.contribution-143.33333333333334)<.01,'job contribution includes paid travel and mileage');
+const c=G.campaign({budget:500,cpl:25,bookingRate:.3,completionRate:.8,jobContribution:100});ok(c.leads===20&&c.booked===6&&Math.abs(c.completed-4.8)<.001,'campaign expected conversions');
+ok(Math.abs(c.netContribution+20)<.001&&Math.abs(c.breakEvenCpl-24)<.001,'campaign break-even and cost');
+const l=G.lifetime({months:3,monthlyRevenue:100,monthlyCost:50,retention:.8,acquisition:20});ok(Math.abs(l.netContribution-102)<.001,'retention contribution expectation');
+const route=G.route([{id:'a',x:2,y:0},{id:'b',x:5,y:0}],{x:0,y:0});ok(route.order.join(',')==='a,b'&&route.miles===10,'route closes loop with nearest-neighbor heuristic');
+const leads=[{id:'L-A',stage:'Quoted',createdAt:'2026-12-26T12:00:00Z',history:[{at:'2026-12-26T12:00:00Z'}],contact:{name:'Fictional'},request:{service:'wash'}},{id:'L-B',stage:'Completed',history:[{at:'2026-12-26T12:00:00Z'}]}];
+ok(G.followups(leads,{},time).length===1,'stale open lead surfaced; completed excluded');
+ok(G.followups(leads,{'L-A':time},time).length===0,'recent human followup suppresses stale alert');
+ok(G.reconcile([{id:'receipt1'},{id:'receipt2'}],['receipt1','receipt3']).missing.join(',')==='receipt2','missing mock CRM receipt detected');
+ok(G.reconcile([{id:'receipt1'}],['receipt1','receipt3']).unexpected.join(',')==='receipt3','unexpected mock CRM receipt detected');
+let failure=G.ingestFeed(state,{schema:'atlasworks.discovery.v1',simulation:true,records:[{id:'bad'}]},time);ok(failure.rejected===1&&state.failures.length===1,'invalid record quarantined');
+ok(G.retryFailure(state,state.failures[0].id,F.makeFeed().records[0],time).ok && state.failures[0].status==='resolved','retry reconciles repaired fixture');
+ok(G.shareText(dealer,state.actions[dealer.id]).includes('SYNTHETIC'),'Slack preview is explicitly simulated');
+try{G.ingestFeed(state,{schema:'atlasworks.discovery.v1',simulation:false,records:[]},time);ok(false,'reject live payload')}catch(e){ok(true,'reject live payload')}
+console.log(n+' growth engine assertions passed.');
