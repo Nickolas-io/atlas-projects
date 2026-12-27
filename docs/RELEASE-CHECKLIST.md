@@ -10,6 +10,7 @@ Before posting a project as a completed public artifact:
 - [ ] Licensed or original code, media, and datasets only; attribution provided where required.
 - [ ] App uses fixtures or clearly labeled synthetic data unless public data is intentionally authorized.
 - [ ] Relevant interaction, mobile/desktop layout, and accessibility checks performed or limitations recorded.
+- [ ] Every project page includes a visible, keyboard-accessible `data-portfolio-home` link to `https://atlasworks.dev/`; verify the actual return-to-home navigation.
 - [ ] Production deployment is ready; live link works for intended readers without privileged access.
 - [ ] Project README explains setup, tests, architecture, and limitations.
 - [ ] Project catalog updated with the correct live and source links.

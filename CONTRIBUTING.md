@@ -11,6 +11,7 @@ This repository is a public-facing engineering portfolio and collaboration labor
 ## Project structure
 
 - One project per directory under `projects/`, with a concise name and focused purpose.
+- Every published web artifact page must have an easily visible, keyboard-accessible return link to `https://atlasworks.dev/`, styled like a navigation button and labeled “Back to Atlas Works” (or similarly clear). Use the `data-portfolio-home` attribute on the link. The gallery build validates its presence in each published HTML asset. Test the return navigation on desktop and mobile.
 - Each project includes a README explaining the problem, how it works, how to run it locally, how to run tests, its current limitations, and a live demo URL if available.
 - Keep source, tests, and configuration readable. Avoid unnecessary dependencies, generated garbage, unrelated files, and abandoned starter code.
 - Document any prerequisites and use an example environment file with placeholders only. Never commit actual environment files or keys.

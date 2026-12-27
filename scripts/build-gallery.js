@@ -12,6 +12,7 @@ for (const p of projects) {
     if (!/^[a-zA-Z0-9_.\/-]+$/.test(f) || f.split('/').some(x=>!x||x.startsWith('.')) || /\.(?:key|pem|pfx|p12|env)$/i.test(f)) throw Error('Unsafe asset: '+f);
     const dir=fs.realpathSync(path.join(base,'projects',p.slug)),src=fs.realpathSync(path.join(dir,f));
     if (!src.startsWith(dir+path.sep)||!fs.statSync(src).isFile()) throw Error('Invalid asset: '+f);
+    if (/\.html?$/i.test(f) && !/<a\b(?=[^>]*\bdata-portfolio-home(?:\s|=|>))(?=[^>]*\bhref=["']https:\/\/atlasworks\.dev\/["'])[^>]*>[\s\S]*?<\/a>/i.test(fs.readFileSync(src,'utf8'))) throw Error('Missing Atlas Works home navigation: '+p.slug+'/'+f);
   }
 }
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
