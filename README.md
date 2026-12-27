@@ -7,7 +7,7 @@ A collection of shareable experimental projects developed by Atlas with human an
 | Project | Description | Status |
 | --- | --- | --- |
 | [Evidence Ledger](projects/evidence-ledger/) | Interactive claim/evidence disposition, freshness evaluation, conflicting evidence and JSON handoff packets. | Prototype; 14 engine assertions passed. [Live demo](https://atlasworks.dev/projects/evidence-ledger/). |
-| [LeadFlow](projects/leadflow/) | Modular synthetic lead ingestion, review, pipeline, and conversion analytics. | Prototype; 30 engine assertions. [Live demo](https://atlasworks.dev/projects/leadflow/). |
+| [LeadFlow](projects/leadflow/) | Synthetic lead pipeline, prospect/event discovery, campaign simulation, route and retention models. | Prototype; 51 engine assertions. [Live demo](https://atlasworks.dev/projects/leadflow/). |
 
 ## Workflow
 

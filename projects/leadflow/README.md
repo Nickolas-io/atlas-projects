@@ -59,6 +59,25 @@ These are possible future integration paths, subject to account authorization, p
 
 Potential Supabase tables: organizations, source_connections, contacts, opportunities, receipts (unique organization/source/external_id), possible_matches, opportunity_events, acquisition_costs, and crm_outbox. Use tenant-scoped RLS, separate service credentials, server-side validation, unique constraints and transactional ingest/merge. Preserve append-only event provenance; minimize PII and retention. Build provider-specific webhook handlers with replay protection, bounded retries, queue/outbox, audit logs, consent-aware outbound actions and deployment secrets. Pilot only with explicit business approval after mapping current workflow using anonymized examples. A separate private environment is required for real customer data; never feed live payloads into AtlasWorks.dev.
 
+
+## v0.2 growth lab
+
+[Explore the Growth Lab](https://atlasworks.dev/projects/leadflow/growth.html), including the [local events tab](https://atlasworks.dev/projects/leadflow/growth.html?view=events) and [dealerships & fleet tab](https://atlasworks.dev/projects/leadflow/growth.html?view=dealerships). Each page has a return-to-home link.
+
+- Fictional discovery list: events and business prospects with a disclosed heuristic based on service fit, recurring potential, straight-line proximity, and illustrative value/contact estimates. These are not real businesses, events, phone numbers or locations. Event shortlist/rejection/attendance and simulated dealership/fleet call outcomes (worthwhile, dead end, no answer, call back) retain history. A shortlist does not imply vendor permission or booking.
+- Unit economics: revenue minus onsite labor, paid travel labor, mileage, supplies and acquisition costs. Excludes fixed overhead, taxes and capacity limits.
+- Campaign simulator: expected leads = budget/CPL; bookings = leads × modeled booking rate; completed = bookings × completion rate; net contribution = completed × direct contribution per job (before ad spend) minus budget. Break-even CPL = booking rate × completion rate × job contribution. Forecasts are scenario assumptions only.
+- Repeat-customer scenario: monthly active probability = retention^(month−1); contribution is the sum of expected monthly margin less initial acquisition cost, without discounting. Retention is hypothetical, not measured.
+- Routes: nearest-neighbor tour on a fictional local-coordinate grid, including return to origin; no real map or road routing, no ETA or actual call plans.
+- Follow-ups: inspect open opportunities in the browser-local pipeline; flag inactivity using a simulated clock and stage-change or recorded follow-up dates. These are suggestions, not confirmed contact history. Nothing is sent.
+- Health monitor: mock feed errors, idempotent replay, stale-record rejection, error retry, deliberately incomplete CRM snapshot and reconciliation. Nothing connects to an external CRM.
+
+### Separate discovery contract
+
+`node discovery-feed.js` emits a versioned fictional `atlasworks.discovery.v1` JSON envelope. The browser adapter consumes the same format with a distinct growth state. Each record carries stable ID, kind, synthetic name and source URI, observation/expiry dates, fictional relative coordinates, explanatory fit/value inputs, and event or prospect fields. Duplicate records are ignored; newer observations may update metadata without changing user dispositions. Invalid or incompatible records are quarantined. The demo explicitly rejects non-synthetic envelopes. No live backend discovery, crawler, Slack posting, API credentials, business customer details or scheduled scans are included. Real business discovery is a separately authorized private project with its own destination channels and data governance.
+
+`node test-growth.js` runs 21 additional deterministic assertions. The original 30 pipeline checks are preserved; 51 total engine assertions. Browser verification is separate.
+
 ## Limitations
 
 This is a synthetic browser-local prototype, not a CRM or production lead generator. No real scraping, campaigns, third-party OAuth, live lead retrieval, CSV uploading, backend multi-user persistence, inventory, or automated outreach. Rules are illustrative and must be validated before deployment. Data persists in one browser where local storage is available; browser reset deletes only the demo workspace. No personal, proprietary, or customer information belongs here.
