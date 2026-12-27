@@ -1,0 +1,18 @@
+# Secrets and local environment state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.vercel/
+node_modules/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.log
+coverage/
+playwright-report/
+test-results/
