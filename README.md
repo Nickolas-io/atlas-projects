@@ -20,3 +20,7 @@ No credentials, private account data, or proprietary source material should be c
 ## Contribution and release standards
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for portfolio-quality engineering, privacy, review, and testing requirements, and the [release checklist](docs/RELEASE-CHECKLIST.md) before publishing a finished artifact. Pull requests use a standard review template.
+
+## Live project gallery
+
+[Deployment instructions](docs/VERCEL-DEPLOYMENT.md) describe the dedicated Vercel project. Run `node scripts/build-gallery.js` to assemble the catalog and approved static artifacts into `dist/`. New static projects are listed in `catalog.json`.
