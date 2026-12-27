@@ -1,0 +1,23 @@
+name: Portfolio checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630c4e4f547b1a0be24f81613b
+        with:
+          persist-credentials: false
+      - name: Run evidence engine tests
+        run: node projects/evidence-ledger/test.js
+      - name: Ensure portable artifact matches its source
+        run: |
+          node projects/evidence-ledger/build.js
+          git diff --exit-code -- projects/evidence-ledger/index.html
