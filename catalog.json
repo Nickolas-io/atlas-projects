@@ -13,5 +13,24 @@
     "files": [
       "index.html"
     ]
+  },
+  {
+    "slug": "leadflow",
+    "title": "LeadFlow",
+    "summary": "Replay synthetic lead events, review duplicates, track opportunities, and audit source economics.",
+    "stage": "Prototype",
+    "tags": [
+      "Lead acquisition",
+      "CRM architecture",
+      "Event processing"
+    ],
+    "validation": "30 engine assertions. Synthetic fixtures; no live provider connections.",
+    "files": [
+      "index.html",
+      "styles.css",
+      "fixtures.js",
+      "engine.js",
+      "app.js"
+    ]
   }
 ]
