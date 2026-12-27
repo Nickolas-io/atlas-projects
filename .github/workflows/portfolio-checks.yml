@@ -12,7 +12,7 @@ jobs:
   evidence-ledger:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630c4e4f547b1a0be24f81613b
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
       - name: Run evidence engine tests
