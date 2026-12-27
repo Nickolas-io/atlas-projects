@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LeadFlow, a synthetic customer acquisition and CRM integration laboratory.">
+<title>LeadFlow | Atlas Works</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="fixtures.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+ <nav aria-label="Portfolio navigation"><a class="home" data-portfolio-home href="https://atlasworks.dev/"><span aria-hidden="true">←</span> Back to Atlas Works</a><span class="badge"><span class="dot"></span> SIMULATION MODE</span></nav>
+ <div class="hero"><div><p class="eyebrow">Atlas Works / Artifact 002 / Customer acquisition lab</p><h1>Lead<span>Flow</span></h1><p class="subtitle">A modular service-business pipeline, from incoming inquiry to completed revenue.</p></div><button id="reset" class="quiet">Reset fictional workspace</button></div>
+ <p class="notice">Synthetic data only. No provider accounts, customer records, advertising spend, messages or live CRM writes are connected. Results are demonstrations, not forecasts.</p>
+</header>
+<main>
+ <section id="metrics" class="metrics" aria-label="Pipeline metrics"></section>
+ <div class="layout">
+  <div class="stack">
+  <section class="panel lab" aria-labelledby="lab-title">
+   <div class="section-head"><div><p class="eyebrow">01 / Intake laboratory</p><h2 id="lab-title">Replay lead events</h2></div><span class="small-badge">Fixture mode</span></div>
+   <p class="dim">Select a simulated provider delivery. Inspect how the same ingestion contract handles new leads, retries and suspected matches.</p>
+   <label for="scenario">Synthetic scenario</label><select id="scenario"></select>
+   <div class="row"><button id="simulate" class="primary">Inject event</button><button id="replay" disabled>Replay last delivery</button></div>
+   <p id="result" class="result" aria-live="polite">Ready. Try Thumbtack, then website match, then another vehicle.</p>
+   <div id="adapters" class="adapters" aria-label="Mock integration adapters"></div>
+   <details><summary>View last simulated payload</summary><pre id="payload">No simulated event yet.</pre></details>
+  </section>
+  <section class="panel" aria-labelledby="review-title">
+   <div class="section-head"><div><p class="eyebrow">02 / Identity review</p><h2 id="review-title">Match queue</h2></div><span id="pendingBadge" class="small-badge">0 pending</span></div>
+   <p class="dim">Same fictional email, service and vehicle can indicate the same inquiry. A human decides. Distinct requests remain independent.</p>
+   <div id="review" class="stack"></div>
+  </section>
+  <section class="panel" aria-labelledby="events-title"><div class="section-head"><div><p class="eyebrow">05 / Audit trail</p><h2 id="events-title">Event journal</h2></div></div><div id="journal" class="journal"></div></section>
+  </div>
+  <div class="stack">
+  <section class="panel" aria-labelledby="pipeline-title">
+   <div class="section-head"><div><p class="eyebrow">03 / Opportunity workspace</p><h2 id="pipeline-title">Pipeline</h2></div><span id="leadCount" class="small-badge"></span></div>
+   <div id="stages" class="stage-grid" aria-label="Stage counts"></div>
+   <div class="filters"><label>Search synthetic leads<input id="search" type="search" placeholder="Name, service, vehicle"></label><label>Source<select id="source"><option value="">All channels</option></select></label></div>
+   <div class="workspace"><div class="lead-list" id="leads" aria-label="Opportunities"></div><div class="detail" id="detail" aria-live="polite"></div></div>
+  </section>
+  <section class="panel" aria-labelledby="analytics-title">
+   <div class="section-head"><div><p class="eyebrow">04 / Attribution and conversion</p><h2 id="analytics-title">Channel economics</h2></div><span class="small-badge">First touch</span></div>
+   <p class="dim">Bookings are attributed to the original channel. Additional receipts preserve provenance and modeled acquisition cost. Revenue is recorded only after completion.</p>
+   <div class="table-scroll"><table><thead><tr><th>Channel</th><th>Receipts</th><th>Leads</th><th>Booked</th><th>Cost</th><th>Revenue</th></tr></thead><tbody id="channels"></tbody></table></div>
+   <p id="economics" class="small"></p>
+  </section>
+  </div>
+ </div>
+ <section class="panel bottom"><p class="eyebrow">Integration boundary</p><h2>Designed for real connectors later</h2><p class="dim">Provider authentication and webhook validation must happen server-side. This lab uses in-browser fixtures, deterministic scoring and local storage. External CRM handoff is JSON only. No real customer data should be entered. <a href="https://github.com/Nickolas-io/atlas-projects/tree/main/projects/leadflow">Source and architecture documentation ↗</a>.</p></section>
+</main>
+<dialog id="packetDialog"><h2>Simulated CRM handoff</h2><p class="dim">Review the normalized opportunity and original receipt provenance. No external connection is made.</p><textarea id="packet" aria-label="CRM handoff JSON" readonly rows="15"></textarea><div class="row"><button id="copyPacket" class="primary">Copy JSON</button><button id="closePacket">Close</button></div><p id="copyStatus" aria-live="polite"></p></dialog>
+<footer>Atlas Works · Open engineering portfolio · LeadFlow v0.1</footer>
+</body></html>
