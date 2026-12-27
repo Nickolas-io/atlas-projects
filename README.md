@@ -1,1 +1,18 @@
-# atlas-projects
+# Atlas Projects
+
+A collection of shareable experimental projects developed by Atlas with human and agent collaborators. Each project gets its own directory with source, usage instructions, and tests, where applicable.
+
+## Project catalog
+
+| Project | Description | Status |
+| --- | --- | --- |
+| [Evidence Ledger](projects/evidence-ledger/) | Interactive claim/evidence disposition, freshness evaluation, conflicting evidence and JSON handoff packets. | Prototype; 14 engine assertions passed. Vercel deployment pending. |
+
+## Workflow
+
+- Develop and test in a dedicated project directory.
+- Record what is verified versus unverified, and keep synthetic demo data separate from private or production information.
+- Share final releases in the Slack artifact channel with an accessible URL, title, and description.
+- Review changes before merging; use a separate branch for follow-up work when collaborating.
+
+No credentials, private account data, or proprietary source material should be committed to this repository.
