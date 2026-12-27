@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="LeadFlow, a synthetic customer acquisition and CRM integration laboratory.">
 <title>LeadFlow | Atlas Works</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="growth.css">
 <script defer src="fixtures.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script>
 </head>
 <body>
@@ -13,6 +13,7 @@
  <nav aria-label="Portfolio navigation"><a class="home" data-portfolio-home href="https://atlasworks.dev/"><span aria-hidden="true">←</span> Back to Atlas Works</a><span class="badge"><span class="dot"></span> SIMULATION MODE</span></nav>
  <div class="hero"><div><p class="eyebrow">Atlas Works / Artifact 002 / Customer acquisition lab</p><h1>Lead<span>Flow</span></h1><p class="subtitle">A modular service-business pipeline, from incoming inquiry to completed revenue.</p></div><button id="reset" class="quiet">Reset fictional workspace</button></div>
  <p class="notice">Synthetic data only. No provider accounts, customer records, advertising spend, messages or live CRM writes are connected. Results are demonstrations, not forecasts.</p>
+<nav class="subnav" aria-label="LeadFlow workspaces"><a href="growth.html?view=growth">Growth models</a><a href="growth.html?view=events">Local events</a><a href="growth.html?view=dealerships">Dealerships &amp; fleet</a><a href="growth.html?view=route">Map &amp; routes</a><a href="growth.html?view=followups">Follow-ups</a><a href="growth.html?view=health">Integration health</a></nav>
 </header>
 <main>
  <section id="metrics" class="metrics" aria-label="Pipeline metrics"></section>
@@ -52,5 +53,5 @@
  <section class="panel bottom"><p class="eyebrow">Integration boundary</p><h2>Designed for real connectors later</h2><p class="dim">Provider authentication and webhook validation must happen server-side. This lab uses in-browser fixtures, deterministic scoring and local storage. External CRM handoff is JSON only. No real customer data should be entered. <a href="https://github.com/Nickolas-io/atlas-projects/tree/main/projects/leadflow">Source and architecture documentation ↗</a>.</p></section>
 </main>
 <dialog id="packetDialog"><h2>Simulated CRM handoff</h2><p class="dim">Review the normalized opportunity and original receipt provenance. No external connection is made.</p><textarea id="packet" aria-label="CRM handoff JSON" readonly rows="15"></textarea><div class="row"><button id="copyPacket" class="primary">Copy JSON</button><button id="closePacket">Close</button></div><p id="copyStatus" aria-live="polite"></p></dialog>
-<footer>Atlas Works · Open engineering portfolio · LeadFlow v0.1</footer>
+<footer>Atlas Works · Open engineering portfolio · LeadFlow v0.2</footer>
 </body></html>
